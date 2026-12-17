@@ -1,0 +1,38 @@
+name: vrlizate_reader
+description: Immersive 3D stereoscopic PDF and book reading room, floating wooden lectern
+  environment, pagination controller, and pure-Dart PDF generator for VRlizate SDK.
+version: 1.0.0
+homepage: https://github.com/Open-Neom/vrlizate_reader
+repository: https://github.com/Open-Neom/vrlizate_reader
+issue_tracker: https://github.com/Open-Neom/vrlizate_reader/issues
+topics:
+  - vr
+  - pdf
+  - reader
+  - books
+  - flutter
+
+platforms:
+  android:
+  ios:
+  macos:
+  windows:
+  linux:
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_scene: ^0.24.3
+  vector_math: ^2.1.4
+  vrlizate_scene: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:

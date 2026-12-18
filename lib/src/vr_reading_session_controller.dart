@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'package:vrlizate_commons/vrlizate_commons.dart';
+import 'package:vrlizate_core/vrlizate_core.dart';
 
 import 'vr_pdf_lectern_environment.dart';
 
@@ -37,7 +39,9 @@ abstract class VrDocumentPageSource {
 /// Stateful reading session controller managing page navigation, 1-page vs
 /// 2-page open-book spread stepping, ergonomic lectern distance/height,
 /// optical theme, study ambience, and bookmarks.
-class VrReadingSessionController extends ChangeNotifier {
+class VrReadingSessionController extends ChangeNotifier
+    with VrSintReactiveMixin
+    implements VrReadingSessionUseCase {
   VrReadingSessionController({
     required this.title,
     required int totalPages,
@@ -68,8 +72,23 @@ class VrReadingSessionController extends ChangeNotifier {
   double _lecternDistance;
   double _lecternHeightY;
 
+  @override
   int get totalPages => _totalPages;
+  @override
   int get currentPage => _currentPage;
+  @override
+  double get zoomFactor =>
+      (VrPdfLecternEnvironment.defaultDistance / _lecternDistance)
+          .clamp(0.5, 2.5);
+  @override
+  void setZoom(double factor) {
+    if (!factor.isFinite || factor <= 0) return;
+    _lecternDistance = (VrPdfLecternEnvironment.defaultDistance / factor).clamp(
+      VrPdfLecternEnvironment.minDistance,
+      VrPdfLecternEnvironment.maxDistance,
+    );
+    notifyListeners();
+  }
   bool get twoPageSpread => _twoPageSpread;
   VrReadingOpticalTheme get opticalTheme => _opticalTheme;
   VrPdfStudyAmbience get ambience => _ambience;
@@ -88,6 +107,7 @@ class VrReadingSessionController extends ChangeNotifier {
 
   bool get canGoPrevious => _currentPage > 1;
 
+  @override
   void goToPage(int page) {
     final clamped = page.clamp(1, _totalPages);
     if (clamped == _currentPage) return;
@@ -95,6 +115,7 @@ class VrReadingSessionController extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   bool nextPage() {
     if (!canGoNext) return false;
     _currentPage = (_currentPage + pageStep).clamp(1, _totalPages);
@@ -102,6 +123,7 @@ class VrReadingSessionController extends ChangeNotifier {
     return true;
   }
 
+  @override
   bool previousPage() {
     if (!canGoPrevious) return false;
     _currentPage = (_currentPage - pageStep).clamp(1, _totalPages);

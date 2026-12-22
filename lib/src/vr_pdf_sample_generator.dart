@@ -14,8 +14,8 @@ enum VrPdfSourceKind {
   /// Public HTTPS `.pdf` (open-access classics, manuals, or user URL).
   publicHttps,
 
-  /// Multi-MB `.pdf` streamed via HTTP `206 Byte-Range` from PC Estación Faro (`3D`).
-  faroVaultLan,
+  /// Multi-MB `.pdf` streamed via HTTP `206 Byte-Range` from PC Dock Station (`3D`).
+  dockVaultLan,
 
   /// Verified ephemeral EMXI book grant held strictly in memory (zero disk cache).
   emxiGrant;
@@ -24,7 +24,7 @@ enum VrPdfSourceKind {
     VrPdfSourceKind.welcomeGuide => 'GUÍA INTERACTIVA',
     VrPdfSourceKind.localFile => 'PDF LOCAL',
     VrPdfSourceKind.publicHttps => 'BIBLIOTECA ABIERTA',
-    VrPdfSourceKind.faroVaultLan => 'BÓVEDA PC 3D · HTTP 206',
+    VrPdfSourceKind.dockVaultLan => 'BÓVEDA PC 3D · HTTP 206',
     VrPdfSourceKind.emxiGrant => 'EMXI AUTORIZADO',
   };
 }
@@ -108,7 +108,7 @@ abstract final class VrPdfSampleGenerator {
             '  1. PDFs locales desde tu smartphone (boton Abrir PDF).',
             '  2. Libros autorizados de EMXI (lectura segura en memoria).',
             '  3. Biblioteca publica gratuita (NASA, guias abiertas, HTTPS).',
-            '  4. Boveda PDF de tu Mac/PC Faro por streaming HTTP 206 Range.',
+            '  4. Boveda PDF de tu Mac/PC Dock Station por streaming HTTP 206 Range.',
             '',
             'TEMAS OPTICOS ANTI-FATIGA (boton ZL o barra superior):',
             '  - Sepia Calido: papel marfil que reduce luz azul en visor VR.',
@@ -153,10 +153,10 @@ abstract final class VrPdfSampleGenerator {
             '  - Boton ZR: pide a SAIA un resumen rapido de la pagina.',
           ],
           [
-            'MODO 3D · ESTACION FARO PC + VISOR + MANDO',
+            'MODO 3D · DOCK STATION PC + VISOR + MANDO',
             'Paralaje 6-DoF real (Lean-in to Read) + Boveda PDF LAN',
             '',
-            'Cuando conectas tu computadora como Estacion Faro (3D-VR):',
+            'Cuando conectas tu computadora como Dock Station (3D-VR):',
             '',
             '  1. Boveda PDF LAN (HTTP 206 Byte-Range):',
             '     Abre libros tecnicos o comics de 200+ MB guardados en tu',
@@ -168,7 +168,7 @@ abstract final class VrPdfSampleGenerator {
             '',
             '  3. Gestos de Mano IA y Cerebro SAIA en PC:',
             '     Pellizca en el aire para pasar pagina y delega resumenes',
-            '     profundos al modelo local neom_ollama / saia_gguf del Faro.',
+            '     profundos al modelo local neom_ollama / saia_gguf del Dock Station.',
           ],
         ],
       );

@@ -431,14 +431,12 @@ class VrPdfLecternEnvironment {
         singlePageHeight + .06,
         .035,
       );
-    // PlaneGeometry faces +Y by default; rotateX(+pi/2) + scaleX(-1) faces +Z
-    // with upright, unmirrored UVs (same convention as VrCinemaDemo).
+    // PlaneGeometry faces +Y by default; rotateX(+pi/2) faces +Z with
+    // upright, unmirrored UVs in right-handed flutter_scene 0.25+.
     _singlePageNode
       ..visible = !_twoPageSpread
       ..localTransform =
-          (vm.Matrix4.identity()
-            ..multiply(vm.Matrix4.rotationX(math.pi / 2))
-            ..scaleByVector3(vm.Vector3(-1, 1, 1)));
+          (vm.Matrix4.identity()..multiply(vm.Matrix4.rotationX(math.pi / 2)));
 
     final leftW = spreadPageHeight * _leftAspect;
     final rightW = spreadPageHeight * _rightAspect;
@@ -456,8 +454,7 @@ class VrPdfLecternEnvironment {
               math.sin(spreadFoldRadians) * leftW * 0.45,
             )
             ..rotateY(spreadFoldRadians)
-            ..multiply(vm.Matrix4.rotationX(math.pi / 2))
-            ..scaleByVector3(vm.Vector3(-1, 1, 1)));
+            ..multiply(vm.Matrix4.rotationX(math.pi / 2)));
 
     _rightSpreadNode.localTransform =
         (vm.Matrix4.translationValues(
@@ -466,8 +463,7 @@ class VrPdfLecternEnvironment {
             math.sin(spreadFoldRadians) * rightW * 0.45,
           )
           ..rotateY(-spreadFoldRadians)
-          ..multiply(vm.Matrix4.rotationX(math.pi / 2))
-          ..scaleByVector3(vm.Vector3(-1, 1, 1)));
+          ..multiply(vm.Matrix4.rotationX(math.pi / 2)));
     if (!_twoPageSpread) _rightSpreadNode.visible = false;
   }
 }
